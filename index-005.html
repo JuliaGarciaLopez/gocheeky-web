@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Go Cheeky · Itinerary · UK Market Entry &amp; Brand Strategy for Creators</title>
+
+  <!-- Fallback webfont for heavier Poppins weights & UI badge -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap"
+    rel="stylesheet">
+
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       1. FUENTES TIPOGRÁFICAS (LOCALES EN /font)
+       ========================================================================= */
+    @font-face {
+      font-family: 'Barnebok';
+      src: url('font/BarnebokBlack.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Yuyu';
+      src: url('font/Yuyu002-Regular.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('font/Poppins-Light.ttf') format('truetype');
+      font-weight: 100 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* =========================================================================
+       2. VARIABLES DEL SISTEMA, PALETA Y TAMAÑOS
+       ========================================================================= */
+    :root {
+      --color-pink: #FF3388;
+      --color-hotpink: #FF488A;
+      --color-softpink: #F2AAD4;
+      --color-black: #1A1F1D;
+      --color-cream: #F8F7EE;
+      --color-blue: #70BAFF;
+      --color-lime: #D6E842;
+      --color-card-bg: #FFFFFF;
+
+      --font-display: 'Barnebok', sans-serif;
+      --font-accent: 'Yuyu', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+
+      /* Altura de la banda negra ticker */
+      --ticker-height: 52px;
+
+      /* DIMENSIONES DE LA CAJA DEL HEADER EN ESCRITORIO */
+      --header-height: 94vh;
+      --header-min-height: 660px;
+
+      /* TAMAÑO DEL LOGO CALIBRADO CON TOPE EN 600px */
+      --logo-height: clamp(280px, 45vw, 600px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-cream);
+      color: var(--color-black);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* --- CONTENEDOR GLOBAL PARA VISIÓN EDITORIAL --- */
+    .site-wrapper {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* =========================================================================
+       3. HEADER INTERACTIVO CON THREE.JS
+       ========================================================================= */
+    header.header-box {
+      width: 100%;
+      position: relative;
+      background: var(--color-cream);
+      border-bottom: 2px solid var(--color-black);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: var(--header-height);
+      min-height: var(--header-min-height);
+      cursor: crosshair;
+    }
+
+    #webglCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      background-color: var(--color-cream);
+      touch-action: pan-y;
+      pointer-events: auto;
+    }
+
+    .brand-logo-container {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+    }
+
+    .brand-logo-img {
+      height: var(--logo-height);
+      width: auto;
+      max-width: 86vw;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0px 8px 24px rgba(26, 31, 29, 0.16));
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .brand-logo-container:hover .brand-logo-img {
+      transform: scale(1.02);
+    }
+
+    .palette-badge {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      z-index: 10;
+      pointer-events: auto;
+      background: rgba(248, 247, 238, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--color-black);
+      padding: 7px 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 2.5px 2.5px 0px var(--color-black);
+      user-select: none;
+    }
+
+    .palette-indicator-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .palette-badge-text {
+      font-family: 'Plus Jakarta Sans', var(--font-body);
+      font-weight: 700;
+      color: var(--color-black);
+    }
+
+    .header-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 24px;
+      z-index: 10;
+      pointer-events: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(26, 31, 29, 0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(248, 247, 238, 0.7);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 31, 29, 0.2);
+    }
+
+    /* --- BOTÓN FLOTANTE INDEPENDIENTE --- */
+    .nav-cta {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 999;
+      background: var(--color-blue);
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid var(--color-black);
+      box-shadow: 3px 3px 0px var(--color-black);
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--color-pink);
+      color: var(--color-black);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--color-black);
+    }
+
+    /* =========================================================================
+       4. TICKER / MARQUEE (BANDA NEGRA)
+       ========================================================================= */
+    .ticker {
+      background: var(--color-black);
+      color: var(--color-cream);
+      height: var(--ticker-height);
+      box-sizing: border-box;
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid var(--color-black);
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      animation: scroll 22s linear infinite;
+      font-family: var(--font-accent);
+      font-size: 1.6rem;
+      text-transform: lowercase;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* =========================================================================
+       5. HERO SECTION · THE UK IS YOUR NEXT MOVE
+       ========================================================================= */
+    .hero {
+      width: 100%;
+      background: var(--color-hotpink);
+      padding: 72px 0 80px;
+      border-bottom: 2px solid var(--color-black);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .location-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-family: var(--font-accent);
+      background: var(--color-lime);
+      color: var(--color-black);
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 20px 8px 20px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+    }
+
+    .tag-cream {
+      background: var(--color-cream);
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.2vw, 4.7rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      max-width: 16ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .highlight {
+      color: #DAE250;
+      text-decoration: underline wavy var(--color-black) 3px;
+      text-underline-offset: 6px;
+    }
+
+    .hero-sub {
+      font-size: 1.18rem;
+      max-width: 620px;
+      color: var(--color-black);
+      margin-bottom: 34px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-main {
+      font-family: var(--font-body);
+      background: var(--color-lime);
+      color: var(--color-black);
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+      box-shadow: 4px 4px 0px var(--color-black);
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-main:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--color-black);
+      background: var(--color-cream);
+    }
+
+    .hero-meta-note {
+      margin-top: 24px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--color-black);
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       5B. PERSPECTIVE SHIFT & DIFFERENT STARTING POINTS
+       ========================================================================= */
+    .perspective-band {
+      padding: 76px 0;
+      background: var(--color-cream);
+      border-bottom: 2px solid var(--color-black);
+    }
+
+    .perspective-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .perspective-card {
+      background: #FFFFFF;
+      border: 2px solid var(--color-black);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 6px 6px 0px var(--color-black);
+    }
+
+    .perspective-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .perspective-card p {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: #2B2F2D;
+      margin-bottom: 14px;
+    }
+
+    .perspective-punchline {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--color-lime);
+      border: 2px solid var(--color-black);
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .paths-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .paths-header {
+      margin-bottom: 4px;
+    }
+
+    .paths-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+      text-transform: uppercase;
+      line-height: 1.12;
+    }
+
+    .path-card {
+      background: var(--color-black);
+      color: var(--color-cream);
+      border: 2px solid var(--color-black);
+      border-radius: 18px;
+      padding: 26px 26px;
+      box-shadow: 5px 5px 0px var(--color-pink);
+    }
+
+    .path-card.alt {
+      box-shadow: 5px 5px 0px var(--color-blue);
+    }
+
+    .path-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--color-softpink);
+      color: var(--color-black);
+      margin-bottom: 10px;
+    }
+
+    .path-badge.lime {
+      background: var(--color-lime);
+    }
+
+    .path-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .path-card p {
+      font-size: 0.92rem;
+      color: #DFDDD0;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .path-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .paths-footer-note {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--color-black);
+      padding-left: 4px;
+    }
+
+    /* =========================================================================
+       6. MEET ITINERARY · FOUR STEPS, ONE CLEAR DIRECTION
+       ========================================================================= */
+    .process {
+      padding: 80px 0;
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--color-black);
+    }
+
+    .itinerary-intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 38px;
+      border-bottom: 2px dashed rgba(26, 31, 29, 0.25);
+    }
+
+    .section-kicker {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-pink);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      line-height: 1.1;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .itinerary-callout {
+      background: var(--color-cream);
+      border: 2px solid var(--color-black);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 5px 5px 0px var(--color-black);
+    }
+
+    .itinerary-callout p {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .itinerary-tagline {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      color: var(--color-pink);
+      margin-bottom: 18px;
+    }
+
+    .sub-heading-bar {
+      margin-bottom: 28px;
+    }
+
+    .sub-heading-bar h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      text-transform: uppercase;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .phase-card {
+      background: var(--color-cream);
+      border: 2px solid var(--color-black);
+      padding: 30px 28px;
+      border-radius: 16px;
+      box-shadow: 5px 5px 0px var(--color-black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .phase-card.bonus-card {
+      background: #FFF6FA;
+    }
+
+    .phase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .phase-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: var(--color-pink);
+      line-height: 1;
+    }
+
+    .phase-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--color-black);
+      background: var(--color-lime);
+      color: var(--color-black);
+    }
+
+    .phase-pill.blue {
+      background: var(--color-blue);
+    }
+
+    .phase-pill.pink {
+      background: var(--color-pink);
+    }
+
+    .phase-pill.dark {
+      background: var(--color-black);
+      color: var(--color-cream);
+    }
+
+    .phase-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+      line-height: 1.15;
+    }
+
+    .phase-subtitle {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--color-black);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .phase-card p {
+      font-size: 0.94rem;
+      color: #333;
+      line-height: 1.58;
+      margin-bottom: 10px;
+    }
+
+    .phase-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .deliverable-box {
+      background: #FFFFFF;
+      border: 2px solid var(--color-black);
+      border-left: 6px solid var(--color-blue);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .deliverable-box.lime {
+      border-left-color: var(--color-lime);
+    }
+
+    .deliverable-box.pink {
+      border-left-color: var(--color-pink);
+    }
+
+    .deliverable-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-black);
+      opacity: 0.65;
+      margin-bottom: 4px;
+    }
+
+    .deliverable-box strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--color-black);
+    }
+
+    /* =========================================================================
+       7. WHAT'S ON YOUR ITINERARY + OFFER (£1,800) + ENTRY TIERS
+       ========================================================================= */
+    .offer-section {
+      padding: 80px 0;
+    }
+
+    .offer-box {
+      background: var(--color-card-bg);
+      border: 2.5px solid var(--color-black);
+      border-radius: 20px;
+      box-shadow: 7px 7px 0px var(--color-black);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      margin-bottom: 36px;
+    }
+
+    .offer-details {
+      padding: 40px 38px;
+    }
+
+    .offer-details h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.2rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.12;
+    }
+
+    .offer-details p {
+      font-size: 0.96rem;
+      color: #444;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    .offer-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 18px;
+      margin-bottom: 24px;
+    }
+
+    .offer-checklist li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-black);
+      line-height: 1.4;
+    }
+
+    .offer-checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: var(--color-pink);
+      border: 1.5px solid var(--color-black);
+    }
+
+    .offer-built-note {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--color-black);
+      background: var(--color-cream);
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--color-black);
+    }
+
+    .offer-price-panel {
+      background: var(--color-lime);
+      border-left: 2.5px solid var(--color-black);
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .price-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-black);
+      margin-bottom: 6px;
+    }
+
+    .price-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--color-black);
+      margin-bottom: 8px;
+    }
+
+    .price-terms {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-black);
+    }
+
+    .price-meta-list {
+      list-style: none;
+      border-top: 2px solid var(--color-black);
+      border-bottom: 2px solid var(--color-black);
+      padding: 16px 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .price-closing {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .btn-offer {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-body);
+      background: var(--color-black);
+      color: var(--color-cream);
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+      box-shadow: 4px 4px 0px var(--color-pink);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .btn-offer:hover {
+      background: var(--color-pink);
+      color: var(--color-black);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--color-black);
+    }
+
+    /* --- ENTRY OPTIONS (TEASER & AUDIT) --- */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .entry-card {
+      background: #FFFFFF;
+      border: 2px solid var(--color-black);
+      border-radius: 18px;
+      padding: 32px 30px;
+      box-shadow: 5px 5px 0px var(--color-black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .entry-card.teaser-card {
+      background: #F4F9FF;
+    }
+
+    .entry-card.audit-card {
+      background: #FFF6FA;
+    }
+
+    .entry-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-pink);
+      margin-bottom: 6px;
+    }
+
+    .entry-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      line-height: 1.12;
+      margin-bottom: 6px;
+    }
+
+    .entry-sub {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--color-black);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .entry-card p {
+      font-size: 0.94rem;
+      color: #333;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .entry-tag-line {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--color-black);
+      margin-top: 6px;
+    }
+
+    .btn-entry {
+      align-self: flex-start;
+      font-family: var(--font-body);
+      background: var(--color-blue);
+      color: var(--color-black);
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+      box-shadow: 3.5px 3.5px 0px var(--color-black);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .btn-entry.pink {
+      background: var(--color-pink);
+    }
+
+    .btn-entry:hover {
+      background: var(--color-lime);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--color-black);
+    }
+
+    /* =========================================================================
+       7B. ABOUT US · MADE BY CURIOUS MINDS
+       ========================================================================= */
+    .about-band {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0;
+      background: var(--color-cream);
+      border-top: 2px solid var(--color-black);
+      border-bottom: 2px solid var(--color-black);
+    }
+
+    .about-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('img/mathias-reding-kgujJZ_VmfE-unsplash.jpg') center center / cover no-repeat;
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .about-band>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-card {
+      background: var(--color-cream);
+      border: 2.5px solid var(--color-black);
+      border-radius: 20px;
+      padding: 42px 40px;
+      box-shadow: 7px 7px 0px var(--color-black);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .about-card p {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: #262B27;
+      margin-bottom: 14px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-manifesto-panel {
+      background: var(--color-black);
+      color: var(--color-cream);
+      border-radius: 16px;
+      padding: 32px 28px;
+      border: 2px solid var(--color-black);
+      box-shadow: 5px 5px 0px var(--color-pink);
+    }
+
+    .about-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .about-city-pill {
+      font-family: var(--font-accent);
+      font-size: 1.2rem;
+      background: var(--color-lime);
+      color: var(--color-black);
+      padding: 4px 14px 6px;
+      border-radius: 999px;
+    }
+
+    .about-manifesto-panel blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .about-manifesto-panel span {
+      font-size: 0.9rem;
+      color: #D8D6C8;
+      display: block;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       8. QUALIFICATION FORM + CALENDAR
+       ========================================================================= */
+    .funnel-section {
+      padding: 80px 0;
+      background: var(--color-cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .funnel-intro {
+      max-width: 680px;
+      text-align: center;
+      margin: 0 auto 36px;
+    }
+
+    .funnel-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .funnel-intro p {
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .funnel-container {
+      width: 100%;
+      max-width: 640px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--color-black);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 7px 7px 0px var(--color-black);
+    }
+
+    .funnel-header {
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .funnel-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .funnel-header p {
+      font-size: 0.92rem;
+      color: #555;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--color-black);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      background: var(--color-cream);
+      outline: none;
+    }
+
+    .form-control:focus {
+      background: #FFF;
+      box-shadow: 0 0 0 3px var(--color-pink);
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--color-blue);
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 15px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+      box-shadow: 4px 4px 0px var(--color-black);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .btn-submit:hover {
+      background: var(--color-pink);
+      color: var(--color-black);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--color-black);
+    }
+
+    #calendar-wrapper {
+      display: none;
+      margin-top: 28px;
+      border-top: 2px dashed var(--color-black);
+      padding-top: 28px;
+      text-align: center;
+    }
+
+    .notice-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--color-black);
+      background: #FFF4A3;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* =========================================================================
+       9. FOOTER · GOOD THINGS START WITH A CONVERSATION
+       ========================================================================= */
+    footer {
+      background: var(--color-pink);
+      padding: 56px 0 38px;
+      border-top: 2px solid var(--color-black);
+    }
+
+    .footer-conversation {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 32px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--color-black);
+    }
+
+    .footer-conversation h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .footer-conversation p {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 2px solid var(--color-black);
+      padding-bottom: 26px;
+    }
+
+    .footer-brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .footer-copy {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       WHATSAPP & EMAIL BUTTONS
+       ========================================================================= */
+    .wa-float-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+      box-shadow: 4px 4px 0px var(--color-black);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .wa-float-btn:hover {
+      background: var(--color-lime);
+      color: var(--color-black);
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 6px 0px var(--color-black);
+    }
+
+    .wa-float-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .email-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--color-cream);
+      color: var(--color-black);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--color-black);
+      box-shadow: 4px 4px 0px var(--color-black);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .email-pill-btn:hover {
+      background: var(--color-blue);
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 6px 0px var(--color-black);
+    }
+
+    /* =========================================================================
+       10. RESPONSIVIDAD MÓVIL
+       ========================================================================= */
+    @media (max-width: 768px) {
+      header.header-box {
+        height: calc(100vh - var(--ticker-height));
+        height: calc(100dvh - var(--ticker-height));
+        min-height: auto;
+      }
+
+      :root {
+        --logo-height: clamp(260px, 48vh, 420px);
+      }
+
+      .site-wrapper {
+        padding: 0 20px;
+      }
+
+      .palette-badge {
+        top: 14px;
+        left: 14px;
+        font-size: 0.72rem;
+        padding: 5px 11px;
+      }
+
+      .header-hint {
+        bottom: 10px;
+        right: 12px;
+        font-size: 0.7rem;
+      }
+
+      .brand-logo-img {
+        max-width: 84vw;
+      }
+
+      .hero {
+        padding: 46px 0 56px;
+      }
+
+      .location-tags {
+        margin-top: 6px;
+        margin-bottom: 18px;
+      }
+
+      .hero-title {
+        font-size: 2.25rem;
+        line-height: 1.12;
+        margin-bottom: 18px;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+        margin-bottom: 26px;
+      }
+
+      .nav-cta {
+        top: 14px;
+        right: 14px;
+        padding: 8px 14px;
+        font-size: 0.78rem;
+      }
+
+      .perspective-grid,
+      .itinerary-intro-grid,
+      .phase-grid,
+      .offer-box,
+      .offer-checklist,
+      .entry-grid,
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .funnel-container,
+      .about-card,
+      .perspective-card {
+        padding: 26px 22px;
+      }
+
+      .offer-price-panel {
+        border-left: 0;
+        border-top: 2.5px solid var(--color-black);
+        padding: 30px 24px;
+      }
+
+      .offer-details {
+        padding: 30px 24px;
+      }
+
+      .footer-copy {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    /* =========================================================================
+       CUSTOM DESKTOP CURSOR (PINK #FF488A WITH BLACK OUTLINE)
+       ========================================================================= */
+    @media (hover: hover) and (pointer: fine) {
+
+      html,
+      body,
+      * {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 22 L8.5 17 L12.5 25 L15.5 23.5 L11.5 15.5 L19 15.5 Z' fill='%23FF488A' stroke='%23000000' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 3 2, auto !important;
+      }
+
+      a,
+      a *,
+      button,
+      button *,
+      select,
+      label,
+      [role="button"],
+      [role="button"] *,
+      .nav-cta,
+      .btn-main,
+      .btn-offer,
+      .btn-entry,
+      .btn-submit,
+      .wa-float-btn,
+      .wa-float-btn *,
+      .email-pill-btn {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M10 3 C8.5 3 7.5 4 7.5 5.5 V15.5 L5.6 13.8 C4.5 12.8 2.8 13.1 2.2 14.4 C1.8 15.3 2 16.4 2.7 17.2 L8.8 24.5 C10 26 11.8 27 13.8 27 H19 C22.5 27 25 24.2 25 20.6 V13.5 C25 12.1 23.9 11 22.5 11 C21.9 11 21.3 11.2 20.9 11.6 C20.6 10.5 19.6 9.8 18.4 9.8 C17.7 9.8 17.1 10.1 16.6 10.5 C16.3 9.5 15.3 8.8 14.2 8.8 C13.5 8.8 12.9 9.1 12.5 9.5 V5.5 C12.5 4 11.5 3 10 3 Z' fill='%23FF488A' stroke='%23000000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 10 3, pointer !important;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="search"],
+      input[type="url"],
+      textarea {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M7 3 H17 V6 H13.5 V18 H17 V21 H7 V18 H10.5 V6 H7 Z' fill='%23FF488A' stroke='%23000000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, text !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================================
+       1. HEADER CON FONDO DE ONDAS THREE.JS + LOGO STACKED HOTPINK
+       ========================================================================= -->
+  <header class="header-box" id="headerContainer">
+    <canvas id="webglCanvas"></canvas>
+
+    <div class="palette-badge" title="Active chromatic wave frequency">
+      <span class="palette-indicator-dot" id="nextColorDot" style="background-color: #ff488a;"></span>
+      <span class="palette-badge-text" id="paletteName">#ff488a</span>
+    </div>
+
+    <span class="header-hint">Tap / Click to ripple</span>
+
+    <a href="#" class="brand-logo-container" aria-label="Go Cheeky Studio Home">
+      <img src="img/gocheeky-logo-jglo_stacked-hotpink.png" alt="Go Cheeky Studio" class="brand-logo-img"
+        onerror="if(!this.dataset.localTried){this.dataset.localTried='1';this.src='file:///C:/Users/fanta/Desktop/DRIVE-GoCheeky-pipeline/gocheeky-web/img/gocheeky-logo-jglo_stacked-hotpink.png';}else{this.onerror=null;this.src='https://placehold.co/480x280/FF3388/1A1F1D?text=GO+CHEEKY';}">
+    </a>
+  </header>
+
+  <!-- =========================================================================
+       2. TICKER / MARQUEE (BANDA NEGRA)
+       ========================================================================= -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>• cultural intelligence</span>
+      <span>• brand strategy</span>
+      <span>• market opportunities</span>
+      <span>• read the room · find what travels · make it land · get in the room</span>
+      <span>• oxford · seville · florianópolis</span>
+      <span>• cultural intelligence</span>
+      <span>• brand strategy</span>
+      <span>• market opportunities</span>
+      <span>• read the room · find what travels · make it land · get in the room</span>
+      <span>• oxford · seville · florianópolis</span>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE INDEPENDIENTE -->
+  <a href="#apply" class="nav-cta">Let's Talk ↗</a>
+
+  <!-- =========================================================================
+       3. HERO SECTION · THE UK IS YOUR NEXT MOVE
+       ========================================================================= -->
+  <section class="hero">
+    <div class="site-wrapper hero-inner">
+      <div class="location-tags">
+        <span class="tag">Oxford · Seville · Florianópolis</span>
+        <span class="tag tag-cream">Itinerary · £1,800</span>
+      </div>
+
+      <h1 class="hero-title">
+        The UK is your <span class="highlight">next move.</span>
+      </h1>
+
+      <p class="hero-sub">
+        We help creators navigate the culture, position their brands and unlock new opportunities.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#itinerary" class="btn-main">See What's Inside Itinerary ↗</a>
+      </div>
+
+      <p class="hero-meta-note">Cultural Intelligence · Brand Strategy · Market Opportunities</p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3B. NEW OPPORTUNITIES & DIFFERENT STARTING POINTS
+       ========================================================================= -->
+  <section class="perspective-band">
+    <div class="site-wrapper perspective-grid">
+      <div class="perspective-card">
+        <div class="section-kicker">Perspective Shift</div>
+        <h2>New opportunities start with a different perspective.</h2>
+        <p>You've built something good. Now imagine how much further it could go.</p>
+        <p>
+          A new audience. A stronger presence. Better collaborations. New ways to turn your creativity into business.
+        </p>
+        <p>
+          But growing in the UK takes more than good content and a great personal brand. It takes understanding the
+          culture, knowing where you fit and spotting the right opportunities.
+        </p>
+        <p>That's where we come in.</p>
+        <div class="perspective-punchline">We make culture work for you.</div>
+      </div>
+
+      <div class="paths-stack">
+        <div class="paths-header">
+          <div class="section-kicker">Two Entry Points</div>
+          <h2>Different starting points. Bigger ambitions.</h2>
+        </div>
+
+        <div class="path-card">
+          <span class="path-badge lime">Already here?</span>
+          <h3>Make more of being here.</h3>
+          <p>
+            You're already in the UK, building your personal brand and doing your thing. But you know there's room for
+            more.
+          </p>
+          <p>
+            More visibility, more meaningful connections, stronger positioning and better business opportunities.
+          </p>
+          <p>
+            We help you understand the market around you and find new ways to grow within it.
+          </p>
+        </div>
+
+        <div class="path-card alt">
+          <span class="path-badge">Not here yet?</span>
+          <h3>Your brand can travel further.</h3>
+          <p>
+            You've built an audience, a reputation or a creative business elsewhere. Now you're curious about what the
+            UK could offer.
+          </p>
+          <p>
+            We help you understand the local culture, identify your opportunities and build a strategy to enter the
+            market with confidence.
+          </p>
+        </div>
+
+        <p class="paths-footer-note">Wherever you're starting from, let's figure out your next move.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. MEET ITINERARY · FOUR STEPS, ONE CLEAR DIRECTION
+       ========================================================================= -->
+  <section class="process" id="itinerary">
+    <div class="site-wrapper">
+      <div class="itinerary-intro-grid">
+        <div>
+          <div class="section-kicker">Signature Experience</div>
+          <h2 class="section-title">Meet Itinerary.<br>Your route to growth in the UK.</h2>
+          <p class="section-lead">
+            Every creative journey is different. Your strategy should be too.
+          </p>
+          <p class="section-lead">
+            Itinerary is our signature done-for-you strategic experience, combining cultural research, trend analysis,
+            brand strategy and opportunity mapping.
+          </p>
+        </div>
+
+        <div class="itinerary-callout">
+          <p>
+            We explore the UK through the lens of your brand, uncovering where your potential lies and turning those
+            insights into a personalised growth strategy.
+          </p>
+          <p>Think of it as your own strategic itinerary for the British market.</p>
+          <div class="itinerary-tagline">Less guesswork. More direction.</div>
+          <a href="#offer" class="btn-main">Explore Your Itinerary ↗</a>
+        </div>
+      </div>
+
+      <div class="sub-heading-bar">
+        <div class="section-kicker">The Method</div>
+        <h3>Four steps. One clear direction.</h3>
+      </div>
+
+      <div class="phase-grid">
+        <div class="phase-card">
+          <div>
+            <div class="phase-top">
+              <div class="phase-num">01</div>
+              <span class="phase-pill">Step One</span>
+            </div>
+            <h4>01 — Read the Room.</h4>
+            <span class="phase-subtitle">Understand the culture.</span>
+            <p>Before making your move, you need to understand the landscape.</p>
+            <p>
+              We study your brand, your audience and the UK creative market to uncover cultural behaviours, emerging
+              trends and relevant opportunities.
+            </p>
+            <p>What's happening? What matters to your audience? Where does your brand fit?</p>
+          </div>
+          <div class="deliverable-box lime">
+            <div class="deliverable-label">Your takeaway</div>
+            <strong>A personalised cultural and market intelligence report.</strong>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div>
+            <div class="phase-top">
+              <div class="phase-num">02</div>
+              <span class="phase-pill blue">Step Two</span>
+            </div>
+            <h4>02 — Find What Travels.</h4>
+            <span class="phase-subtitle">Know what makes you relevant.</span>
+            <p>
+              Not everything needs to change when you enter a new market. Some of your strongest assets might be the
+              things that make you different.
+            </p>
+            <p>
+              We identify what to preserve, adapt, reinterpret and avoid, connecting your existing brand identity with
+              the expectations of the UK market.
+            </p>
+          </div>
+          <div class="deliverable-box">
+            <div class="deliverable-label">Your takeaway</div>
+            <strong>A strategic framework for cultural relevance and brand adaptation.</strong>
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <div>
+            <div class="phase-top">
+              <div class="phase-num">03</div>
+              <span class="phase-pill pink">Step Three</span>
+            </div>
+            <h4>03 — Make It Land.</h4>
+            <span class="phase-subtitle">Turn insights into strategy.</span>
+            <p>Good research means nothing without direction.</p>
+            <p>
+              We turn cultural insights into practical decisions about your positioning, offers, messaging, brand
+              expression and content.
+            </p>
+            <p>So you know what to say, how to show up and where to focus your energy.</p>
+          </div>
+          <div class="deliverable-box pink">
+            <div class="deliverable-label">Your takeaway</div>
+            <strong>A personalised brand and communication strategy for the UK market.</strong>
+          </div>
+        </div>
+
+        <div class="phase-card bonus-card">
+          <div>
+            <div class="phase-top">
+              <div class="phase-num">04</div>
+              <span class="phase-pill dark">Step Four</span>
+            </div>
+            <h4>04 — Get in the Room.</h4>
+            <span class="phase-subtitle">Find your people. Find your opportunities.</span>
+            <p>
+              Growth isn't just about what you know. It's also about where you show up and who you connect with.
+            </p>
+            <p>
+              We map relevant creative communities, events, media platforms, potential collaborators and business
+              opportunities aligned with your brand.
+            </p>
+          </div>
+          <div class="deliverable-box pink">
+            <div class="deliverable-label">Your takeaway</div>
+            <strong>A personalised opportunity map and activation roadmap.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. WHAT'S ON YOUR ITINERARY + INVESTMENT (£1,800) + TEASER & AUDIT
+       ========================================================================= -->
+  <section class="offer-section site-wrapper" id="offer">
+    <div class="offer-box">
+      <div class="offer-details">
+        <div class="section-kicker">Complete Experience</div>
+        <h2>What's on your Itinerary?</h2>
+        <p>
+          A complete strategic experience designed around your brand, your ambitions and your next move.
+        </p>
+        <ul class="offer-checklist">
+          <li>Cultural and market research.</li>
+          <li>UK creative trends and audience insights.</li>
+          <li>Personal brand and positioning audit.</li>
+          <li>Cultural adaptation strategy.</li>
+          <li>Brand positioning and communication direction.</li>
+          <li>Content strategy and creative recommendations.</li>
+          <li>Collaboration and networking opportunities.</li>
+          <li>Personalised growth and activation roadmap.</li>
+        </ul>
+        <div class="offer-built-note">Built around you. Designed for the UK.</div>
+      </div>
+
+      <div class="offer-price-panel">
+        <div>
+          <div class="price-kicker">Good things come to those who get moving.</div>
+          <div class="price-title">The Itinerary Experience</div>
+          <div class="price-amount">£1,800</div>
+          <div class="price-terms">Or two payments of £900.</div>
+        </div>
+
+        <ul class="price-meta-list">
+          <li>Fully personalised, done-for-you strategy.</li>
+          <li>30–60 days of research and strategic development.</li>
+          <li>Cultural intelligence and market opportunity mapping.</li>
+          <li>Strategic presentation and actionable recommendations.</li>
+        </ul>
+
+        <p class="price-closing">
+          You bring the ambition. We bring the research, perspective and strategy to help you make your next move.
+        </p>
+
+        <a href="#apply" class="btn-offer" onclick="selectOfferOption('full-itinerary')">Book Your Discovery Call ↗</a>
+      </div>
+    </div>
+
+    <!-- ENTRY TIERS: FREE TEASER & UK BRAND AUDIT -->
+    <div class="entry-grid">
+      <div class="entry-card teaser-card">
+        <div>
+          <div class="entry-kicker">Curious about your potential in the UK?</div>
+          <h3>Every journey starts somewhere.</h3>
+          <span class="entry-sub">Free UK Potential Teaser</span>
+          <p>
+            Not quite ready for the full Itinerary? Get a first look at what the UK could mean for your brand.
+          </p>
+          <p>
+            Our free <strong>UK Potential Teaser</strong> gives you an initial perspective on your brand's relevance,
+            potential and opportunities in the British market.
+          </p>
+          <p class="entry-tag-line">A little curiosity can take you a long way.</p>
+        </div>
+        <a href="#apply" class="btn-entry" onclick="selectOfferOption('teaser')">Discover Your Potential — It's Free
+          ↗</a>
+      </div>
+
+      <div class="entry-card audit-card">
+        <div>
+          <div class="entry-kicker">A little more direction?</div>
+          <h3>The UK Brand Audit</h3>
+          <span class="entry-sub">Focused Strategic Assessment</span>
+          <p>
+            A focused strategic assessment for creators who want to understand their position in the UK market before
+            committing to the full Itinerary.
+          </p>
+          <p>
+            We'll take a closer look at your brand, cultural relevance and potential opportunities, helping you identify
+            where to focus next.
+          </p>
+          <p class="entry-tag-line">A smaller step towards bigger things.</p>
+        </div>
+        <a href="#apply" class="btn-entry pink" onclick="selectOfferOption('audit')">Explore the UK Brand Audit ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5B. MADE BY CURIOUS MINDS · BUILT FOR AMBITIOUS ONES
+       ========================================================================= -->
+  <section class="about-band">
+    <div class="site-wrapper">
+      <div class="about-card">
+        <div>
+          <div class="section-kicker">About Go Cheeky</div>
+          <h2>Made by curious minds. Built for ambitious ones.</h2>
+          <p>
+            We're Go Cheeky, a creative strategy studio born from different cultures, shared curiosity and a belief that
+            good ideas shouldn't be limited by geography.
+          </p>
+          <p>
+            Anna, a communications entrepreneur from Brazil, and Julia, a designer and brand strategist from Seville,
+            met in Oxford.
+          </p>
+          <p>
+            Different backgrounds. Different perspectives. One shared ambition: to make the creative world feel a little
+            more connected.
+          </p>
+          <p>
+            Our approach brings together cultural intelligence, brand strategy and a genuine curiosity about how people,
+            ideas and opportunities move across borders.
+          </p>
+          <p>
+            Because sometimes, all it takes is a different perspective to see how far you could go.
+          </p>
+        </div>
+
+        <div class="about-manifesto-panel">
+          <div class="about-cities">
+            <span class="about-city-pill">Oxford</span>
+            <span class="about-city-pill">Seville</span>
+            <span class="about-city-pill">Florianópolis</span>
+          </div>
+          <blockquote>"The world isn't that far."</blockquote>
+          <span>Cultural Intelligence &amp; Brand Strategy for Creative Personal Brands.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. QUALIFICATION FORM + CALENDAR
+       ========================================================================= -->
+  <section class="funnel-section" id="apply">
+    <div class="site-wrapper">
+      <div class="funnel-intro">
+        <div class="section-kicker">Let's Talk ↗</div>
+        <h2>So, what's your next move?</h2>
+        <p>
+          Whether you're already building something in the UK or looking to bring your brand here, we'd love to explore
+          what's possible.
+        </p>
+        <p>Tell us a little about yourself, your brand and where you want to go.</p>
+        <p><strong>Let's see where your ambition could take you.</strong></p>
+      </div>
+
+      <div style="width: 100%; display: flex; justify-content: center;">
+        <div class="funnel-container">
+
+          <div class="funnel-header">
+            <h3>Tell us about yourself.</h3>
+            <p>Complete this quick note to unlock our discovery call calendar.</p>
+          </div>
+
+          <form id="qualification-form" onsubmit="handleQualification(event)">
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" class="form-control" placeholder="e.g. Alex" required="">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your email</label>
+              <input type="email" id="email" class="form-control" placeholder="you@domain.com" required="">
+            </div>
+
+            <div class="form-group">
+              <label for="links">Your Instagram, website or portfolio</label>
+              <input type="text" id="links" class="form-control" placeholder="@yourhandle or yourdomain.com"
+                required="">
+            </div>
+
+            <div class="form-group">
+              <label for="location">Where are you currently based?</label>
+              <input type="text" id="location" class="form-control" placeholder="e.g. London, Madrid, São Paulo..."
+                required="">
+            </div>
+
+            <div class="form-group">
+              <label for="next-move">What's your next move?</label>
+              <select id="next-move" class="form-control" required="">
+                <option value="" disabled="" selected="">Select your next move</option>
+                <option value="grow-uk">I'm already in the UK and want to grow.</option>
+                <option value="enter-uk">I want to enter the UK market.</option>
+                <option value="exploring">I'm exploring my opportunities.</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="work-with-us">How would you like to work with us?</label>
+              <select id="work-with-us" class="form-control" required="">
+                <option value="" disabled="" selected="">Select an option</option>
+                <option value="full-itinerary">The full Itinerary experience.</option>
+                <option value="audit">The UK Brand Audit.</option>
+                <option value="teaser">I'd like to start with the free Teaser.</option>
+                <option value="not-sure">I'm not sure yet. Let's talk.</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Book My Discovery Call ↗</button>
+          </form>
+
+          <!-- Mensaje dinámico -->
+          <div id="notice-box" class="notice-box"></div>
+
+          <!-- CALENDARIO DINÁMICO TRAS CUALIFICAR -->
+          <div id="calendar-wrapper">
+            <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 8px;">Pick a Time for Your
+              Discovery Call</h3>
+            <p style="font-size: 0.9rem; color: #555; margin-bottom: 16px;">We'll review your brand presence and map
+              your opportunities in the UK.</p>
+
+            <!-- Calendly inline widget begin -->
+            <div class="calendly-inline-widget"
+              data-url="https://calendly.com/gocheeky-co/30min?hide_landing_page_details=1&amp;text_color=262b27&amp;primary_color=ff488a"
+              style="position: relative;min-width:300px;height:680px;"></div>
+            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js"
+              async=""></script>
+            <!-- Calendly inline widget end -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. FOOTER · GOOD THINGS START WITH A CONVERSATION
+       ========================================================================= -->
+  <footer>
+    <div class="site-wrapper">
+      <div class="footer-conversation">
+        <div>
+          <h2>Good things start with a conversation.</h2>
+          <p>Questions? Ideas? Just curious?</p>
+        </div>
+        <div class="footer-cta-group">
+          <a href="https://wa.me/447838012932" target="_blank" rel="noopener noreferrer" class="wa-float-btn"
+            aria-label="Chat with us on WhatsApp">
+            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path
+                d="M16.002 3C8.832 3 3 8.832 3 16.002c0 2.538.732 4.906 1.996 6.906L3.68 28.69a.8.8 0 0 0 .974.962l5.953-1.48a12.94 12.94 0 0 0 5.395 1.182c7.17 0 13.002-5.832 13.002-13.002S23.172 3 16.002 3zm0 23.754a10.42 10.42 0 0 1-5.242-1.414l-.376-.222-3.532.878.942-3.444-.245-.39A10.39 10.39 0 0 1 5.6 16.002c0-5.736 4.666-10.402 10.402-10.402s10.402 4.666 10.402 10.402-4.666 10.752-10.402 10.752zm5.706-7.792c-.313-.157-1.852-.914-2.14-1.018-.287-.105-.496-.157-.705.157-.209.313-.809 1.018-.992 1.227-.183.209-.365.235-.679.078-.313-.157-1.322-.487-2.518-1.554-.93-.83-1.559-1.855-1.741-2.168-.183-.313-.02-.482.137-.638.141-.141.313-.365.47-.548.157-.183.209-.313.313-.522.104-.209.052-.392-.026-.548-.078-.157-.705-1.698-.966-2.325-.254-.61-.513-.528-.705-.538l-.6-.01c-.209 0-.548.078-.835.392-.287.313-1.096 1.07-1.096 2.61 0 1.54 1.122 3.028 1.279 3.237.157.209 2.208 3.372 5.35 4.728.747.323 1.33.516 1.785.66.75.239 1.433.205 1.972.124.602-.09 1.852-.757 2.113-1.488.261-.731.261-1.358.183-1.488-.078-.131-.287-.209-.6-.365z" />
+            </svg>
+            <span>Chat with us on WhatsApp</span>
+          </a>
+          <a href="mailto:gocheeky.co@gmail.com" class="email-pill-btn">gocheeky.co@gmail.com ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-content">
+        <div class="footer-brand-stack">
+          <div class="footer-logo">
+            <img src="img/gocheeky-logo-jglo_horizontal-black.png" alt="GO CHEEKY" class="footer-logo-img"
+              onerror="if(!this.dataset.localTried){this.dataset.localTried='1';this.src='file:///C:/Users/fanta/Desktop/DRIVE-GoCheeky-pipeline/gocheeky-web/img/gocheeky-logo-jglo_horizontal-black.png';}else{this.onerror=null;this.src='https://placehold.co/240x44/1A1F1D/F8F7EE?text=GO+CHEEKY';}">
+          </div>
+          <span class="footer-tagline">Cultural Intelligence &amp; Brand Strategy for Creative Personal Brands.</span>
+        </div>
+        <div style="font-weight: 800; font-size: 1rem;">
+          Oxford · Seville · Florianópolis
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        <span>Go global. Stay cheeky.</span>
+        <span>© Go Cheeky Studio.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       8. THREE.JS SIMULATION & FORM LOGIC
+       ========================================================================= -->
+  <script>
+    (function initRippleCanvas() {
+      const headerContainer = document.getElementById('headerContainer');
+      const canvas = document.getElementById('webglCanvas');
+      const nextColorDot = document.getElementById('nextColorDot');
+      const paletteName = document.getElementById('paletteName');
+
+      const PALETA_CONFIG = [
+        { nombre: 'Lima Eléctrica', hex: '#dae250', rgb: [0.855, 0.886, 0.314] },
+        { nombre: 'Rosa Neón', hex: '#ff488a', rgb: [1.0, 0.282, 0.541] },
+        { nombre: 'Baya Profunda', hex: '#af0b59', rgb: [0.686, 0.043, 0.349] },
+        { nombre: 'Celeste Pastel', hex: '#70baff', rgb: [0.439, 0.729, 1.0] },
+        { nombre: 'Croma Bicolor', hex: '#ff488a', rgb: [1.0, 0.282, 0.541] }
+      ];
+
+      let indiceColorSiguiente = 0;
+      const VELOCIDAD_FIJA = 1.4;
+      const LONGITUD_SUAVE = 3.2;
+      const MAX_ONDAS = 16;
+      const DURACION_ONDA = 7.5;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xF8F7EE);
+
+      const initRect = headerContainer.getBoundingClientRect();
+      const initialWidth = initRect.width || window.innerWidth;
+      const initialHeight = initRect.height || (window.innerHeight * 0.94);
+
+      const camera = new THREE.PerspectiveCamera(34, initialWidth / initialHeight, 0.1, 1000);
+      camera.position.set(0, 30, 5.0);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: true,
+        powerPreference: 'high-performance',
+        alpha: false
+      });
+      renderer.setSize(initialWidth, initialHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const waveOrigins = new Float32Array(MAX_ONDAS * 2);
+      const waveTimes = new Float32Array(MAX_ONDAS);
+      const waveColors = new Float32Array(MAX_ONDAS * 3);
+      const waveAlphas = new Float32Array(MAX_ONDAS);
+
+      let listaOndas = [];
+
+      const planeSize = 120;
+      const geometry = new THREE.PlaneGeometry(planeSize, planeSize, 120, 120);
+      geometry.rotateX(-Math.PI / 2);
+
+      const waterCustomMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0.0 },
+          uBaseColor: { value: new THREE.Color(0xF8F7EE) },
+          uWaveSpeed: { value: VELOCIDAD_FIJA },
+          uWaveWavelength: { value: LONGITUD_SUAVE },
+          uWaveOrigins: { value: waveOrigins },
+          uWaveTimes: { value: waveTimes },
+          uWaveColors: { value: waveColors },
+          uWaveAlphas: { value: waveAlphas }
+        },
+        vertexShader: `
+          uniform float uWaveSpeed;
+          uniform float uWaveWavelength;
+          uniform vec2 uWaveOrigins[${MAX_ONDAS}];
+          uniform float uWaveTimes[${MAX_ONDAS}];
+          uniform float uWaveAlphas[${MAX_ONDAS}];
+
+          varying vec3 vWorldPosition;
+          varying vec3 vNormal;
+          varying float vTotalElevation;
+          varying vec2 vUv;
+
+          void main() {
+            vUv = uv;
+            vec3 pos = position;
+            float totalY = 0.0;
+            vec3 approxNormal = vec3(0.0, 1.0, 0.0);
+
+            for (int i = 0; i < ${MAX_ONDAS}; i++) {
+              if (uWaveAlphas[i] <= 0.001) continue;
+
+              float t = uWaveTimes[i];
+              vec2 origin = uWaveOrigins[i];
+              float dist = distance(pos.xz, origin);
+
+              float radioActual = t * uWaveSpeed * 3.6;
+              float anchoOnda = uWaveWavelength;
+              float delta = dist - radioActual;
+
+              float campana = exp(-(delta * delta) / (anchoOnda * anchoOnda));
+              float amortiguacion = uWaveAlphas[i] * exp(-dist * 0.075);
+              float elevacion = sin(delta * (3.14159 / anchoOnda)) * campana * amortiguacion * 0.35;
+              totalY += elevacion;
+
+              if (abs(delta) < anchoOnda * 1.5 && dist > 0.05) {
+                vec2 dir = normalize(pos.xz - origin);
+                float dElev = elevacion * 0.45;
+                approxNormal.x -= dir.x * dElev;
+                approxNormal.z -= dir.y * dElev;
+              }
+            }
+
+            float distCentroGeom = length(pos.xz);
+            float desvanecimientoBorde = 1.0 - smoothstep(44.0, 58.0, distCentroGeom);
+            totalY *= desvanecimientoBorde;
+
+            pos.y += totalY;
+            vTotalElevation = totalY;
+            vNormal = normalize(approxNormal);
+
+            vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+            vWorldPosition = worldPos.xyz;
+            gl_Position = projectionMatrix * viewMatrix * worldPos;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uBaseColor;
+          uniform vec2 uWaveOrigins[${MAX_ONDAS}];
+          uniform float uWaveTimes[${MAX_ONDAS}];
+          uniform vec3 uWaveColors[${MAX_ONDAS}];
+          uniform float uWaveAlphas[${MAX_ONDAS}];
+          uniform float uWaveSpeed;
+          uniform float uWaveWavelength;
+
+          varying vec3 vWorldPosition;
+          varying vec3 vNormal;
+          varying float vTotalElevation;
+          varying vec2 vUv;
+
+          void main() {
+            vec3 finalColor = uBaseColor;
+            vec3 waveColorAccum = vec3(0.0);
+            float totalColorAlpha = 0.0;
+
+            for (int i = 0; i < ${MAX_ONDAS}; i++) {
+              if (uWaveAlphas[i] <= 0.001) continue;
+
+              float t = uWaveTimes[i];
+              vec2 origin = uWaveOrigins[i];
+              float dist = distance(vWorldPosition.xz, origin);
+
+              float radioActual = t * uWaveSpeed * 3.6;
+              float delta = abs(dist - radioActual);
+
+              float anchoFrente = uWaveWavelength * 1.15;
+              float factorPresencia = 1.0 - smoothstep(0.0, anchoFrente, delta);
+              float atenuacion = uWaveAlphas[i] * exp(-dist * 0.07);
+              float pesoOnda = factorPresencia * atenuacion;
+
+              if (pesoOnda > 0.001) {
+                vec3 waveBase = uWaveColors[i];
+                float brilloCresta = smoothstep(0.05, 0.45, vTotalElevation);
+                vec3 colorPico = mix(waveBase, vec3(0.855, 0.886, 0.314), brilloCresta * 0.45);
+
+                waveColorAccum += colorPico * pesoOnda;
+                totalColorAlpha += pesoOnda;
+              }
+            }
+
+            if (totalColorAlpha > 0.001) {
+              float blendWeight = clamp(totalColorAlpha * 1.45, 0.0, 0.94);
+              vec3 avgWaveColor = waveColorAccum / max(totalColorAlpha, 0.001);
+              finalColor = mix(finalColor, avgWaveColor, blendWeight);
+            }
+
+            float distCentroMundo = length(vWorldPosition.xz);
+            float factorInfinito = smoothstep(42.0, 58.0, distCentroMundo);
+            finalColor = mix(finalColor, uBaseColor, factorInfinito);
+
+            vec3 lightDir = normalize(vec3(0.0, 1.0, 0.15));
+            vec3 norm = normalize(vNormal);
+            float diff = max(dot(norm, lightDir), 0.0);
+
+            vec3 viewDir = normalize(cameraPosition - vWorldPosition);
+            vec3 halfVector = normalize(lightDir + viewDir);
+            float spec = pow(max(dot(norm, halfVector), 0.0), 32.0);
+
+            float ao = clamp(1.0 + vTotalElevation * 0.12, 0.96, 1.04);
+            vec3 shadedColor = finalColor * (0.92 + 0.08 * diff) * ao + vec3(0.98, 0.97, 0.92) * spec * 0.22;
+            gl_FragColor = vec4(shadedColor, 1.0);
+          }
+        `,
+        side: THREE.DoubleSide
+      });
+
+      const waterMesh = new THREE.Mesh(geometry, waterCustomMaterial);
+      scene.add(waterMesh);
+
+      class OndaCromatica {
+        constructor(x, z, configPaleta, tiempoInicial = 0.0) {
+          this.x = x;
+          this.z = z;
+          this.tiempo = tiempoInicial;
+          this.duracion = DURACION_ONDA;
+          this.colorRgb = configPaleta.rgb;
+          this.viva = true;
+          this.alfa = 1.0;
+        }
+
+        actualizar(dt) {
+          this.tiempo += dt;
+          const progreso = this.tiempo / this.duracion;
+          if (progreso >= 1.0) {
+            this.viva = false;
+            this.alfa = 0.0;
+            return;
+          }
+          this.alfa = Math.pow(1.0 - progreso, 1.85);
+        }
+      }
+
+      const raycaster = new THREE.Raycaster();
+      const mousePos = new THREE.Vector2();
+      const infinitePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+
+      function engendrarOnda(clientX, clientY, tiempoOffset = 0.0) {
+        const rect = headerContainer.getBoundingClientRect();
+        if (
+          clientX < rect.left ||
+          clientX > rect.right ||
+          clientY < rect.top ||
+          clientY > rect.bottom
+        ) return;
+
+        mousePos.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        mousePos.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(mousePos, camera);
+        const impactPoint = new THREE.Vector3();
+        const interseca = raycaster.ray.intersectPlane(infinitePlane, impactPoint);
+        if (!interseca) return;
+
+        const configActual = PALETA_CONFIG[indiceColorSiguiente];
+        indiceColorSiguiente = (indiceColorSiguiente + 1) % PALETA_CONFIG.length;
+        actualizarIndicadorPaleta();
+
+        if (listaOndas.length >= MAX_ONDAS) {
+          listaOndas.shift();
+        }
+
+        const nuevaOnda = new OndaCromatica(impactPoint.x, impactPoint.z, configActual, tiempoOffset);
+        listaOndas.push(nuevaOnda);
+      }
+
+      function actualizarIndicadorPaleta() {
+        const siguiente = PALETA_CONFIG[indiceColorSiguiente];
+        nextColorDot.style.backgroundColor = siguiente.hex;
+        paletteName.textContent = siguiente.hex;
+      }
+
+      headerContainer.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        engendrarOnda(e.clientX, e.clientY);
+      }, { passive: true });
+
+      function ajustarDimensionesHeader() {
+        const rect = headerContainer.getBoundingClientRect();
+        const width = rect.width || window.innerWidth;
+        const height = rect.height || (window.innerHeight * 0.94);
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      }
+
+      window.addEventListener('resize', ajustarDimensionesHeader);
+      window.addEventListener('orientationchange', ajustarDimensionesHeader);
+
+      const clock = new THREE.Clock();
+
+      function animarOndas() {
+        requestAnimationFrame(animarOndas);
+
+        const delta = Math.min(clock.getDelta(), 0.1);
+        const elapsedTime = clock.getElapsedTime();
+
+        waterCustomMaterial.uniforms.uTime.value = elapsedTime;
+
+        for (let i = listaOndas.length - 1; i >= 0; i--) {
+          const onda = listaOndas[i];
+          onda.actualizar(delta);
+          if (!onda.viva) {
+            listaOndas.splice(i, 1);
+          }
+        }
+
+        for (let i = 0; i < MAX_ONDAS; i++) {
+          if (i < listaOndas.length) {
+            const o = listaOndas[i];
+            waveOrigins[i * 2 + 0] = o.x;
+            waveOrigins[i * 2 + 1] = o.z;
+            waveTimes[i] = o.tiempo;
+            waveColors[i * 3 + 0] = o.colorRgb[0];
+            waveColors[i * 3 + 1] = o.colorRgb[1];
+            waveColors[i * 3 + 2] = o.colorRgb[2];
+            waveAlphas[i] = o.alfa;
+          } else {
+            waveAlphas[i] = 0.0;
+            waveTimes[i] = 0.0;
+          }
+        }
+
+        waterCustomMaterial.uniforms.uWaveOrigins.value = waveOrigins;
+        waterCustomMaterial.uniforms.uWaveTimes.value = waveTimes;
+        waterCustomMaterial.uniforms.uWaveColors.value = waveColors;
+        waterCustomMaterial.uniforms.uWaveAlphas.value = waveAlphas;
+
+        renderer.render(scene, camera);
+      }
+
+      actualizarIndicadorPaleta();
+      const curRect = headerContainer.getBoundingClientRect();
+      const centroX = curRect.left + curRect.width * 0.5;
+      const centroY = curRect.top + curRect.height * 0.5;
+
+      engendrarOnda(centroX, centroY, 0.4);
+      renderer.render(scene, camera);
+      animarOndas();
+
+      setTimeout(() => {
+        const r = headerContainer.getBoundingClientRect();
+        engendrarOnda(r.left + r.width * 0.5, r.top + r.height * 0.5);
+      }, 400);
+    })();
+
+    function selectOfferOption(optionValue) {
+      const select = document.getElementById('work-with-us');
+      if (select) {
+        select.value = optionValue;
+      }
+    }
+
+    function handleQualification(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const workChoice = document.getElementById('work-with-us').value;
+      const notice = document.getElementById('notice-box');
+      const calendar = document.getElementById('calendar-wrapper');
+
+      notice.style.display = 'block';
+      if (workChoice === 'teaser') {
+        notice.textContent = 'Brilliant, ' + name + '. Pick a time below—we will walk through your free UK Potential Teaser and initial opportunities.';
+      } else if (workChoice === 'audit') {
+        notice.textContent = 'Great choice, ' + name + '. Select a slot below to kick off your UK Brand Audit.';
+      } else {
+        notice.textContent = 'Great fit, ' + name + '. Select your preferred time below for your discovery call.';
+      }
+
+      calendar.style.display = 'block';
+      calendar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+
+</html>
